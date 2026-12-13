@@ -16,6 +16,7 @@ import type { LiveTrack } from '@/lib/hooks/useBusLive';
 import { LiveBusSummary } from '@/components/widgets/bus/BusLiveView';
 import { useTimeFormat } from '@/components/providers';
 import { formatDisplayTime, isCalendarEventPast, toDisplayDate } from '@/lib/utils/timeFormat';
+import { HourlyForecastTap } from '@/components/weather/HourlyForecastTap';
 import { useLocalDateKey } from '@/lib/hooks/useLocalDateKey';
 
 type DashData = ReturnType<typeof useDashboardData>;
@@ -74,10 +75,12 @@ export function WeatherTile({ data }: { data: DashData['weather'] }) {
     : current?.condition === 'snowy' ? CloudSnow
     : Cloud;
   return (
-    <TileShell icon={<WeatherIcon className="h-4 w-4 text-sky-400" />} title="Weather">
-      {current?.temperature != null && <TileLine>{current.temperature}°{wd.units.temperature}</TileLine>}
-      {current?.description && <TileLine dim>{current.description}</TileLine>}
-    </TileShell>
+    <HourlyForecastTap weather={wd} className="h-full">
+      <TileShell icon={<WeatherIcon className="h-4 w-4 text-sky-400" />} title="Weather">
+        {current?.temperature != null && <TileLine>{current.temperature}°{wd.units.temperature}</TileLine>}
+        {current?.description && <TileLine dim>{current.description}</TileLine>}
+      </TileShell>
+    </HourlyForecastTap>
   );
 }
 

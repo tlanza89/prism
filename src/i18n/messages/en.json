@@ -144,7 +144,11 @@
       "hiddenSeriesToast": "Hid every \"{title}\"",
       "allDay": "all day",
       "to": "to",
-      "at": "at"
+      "at": "at",
+      "appleMaps": "Apple Maps",
+      "googleMaps": "Google Maps",
+      "changeMapsApp": "Change map app",
+      "openLink": "Open link"
     },
     "eventForm": {
       "titleNew": "New Event",
@@ -269,7 +273,11 @@
       "line": "{name}: {begin} to {end}, peak {peak}",
       "marker": "Eclipse {peak}"
     },
-    "high": "high {temp}"
+    "high": "high {temp}",
+    "showHourly": "Show hourly forecast",
+    "hourlyTitle": "Next {count} hours",
+    "hourlyHint": "Temperature and chance of rain or snow",
+    "now": "Now"
   },
   "nowNext": {
     "title": "Now & Next",

@@ -315,7 +315,7 @@ export async function fetchWeatherData(
 
   // ── Hourly: next 24 hours ─────────────────────────────────────────────────
   const nowMs = Date.now();
-  const cutoff = nowMs + 12 * 3_600_000;
+  const cutoff = nowMs + 24 * 3_600_000;
   const hourlyData: HourlyForecast[] = hourly.time
     .map((t, i) => ({
       // Same wall-clock-in-location issue as sunrise above — pass through

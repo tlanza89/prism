@@ -10,6 +10,7 @@
  * "Remind me" and "Leave by" are not here yet: nothing stores reminders or
  * travel times for the wall (#806).
  */
+import { EventLocation } from './EventLocation';
 import { eventDotBackground } from '@/lib/calendar/sharedEvents';
 import { useState } from 'react';
 import { useAuth } from '@/components/providers';
@@ -158,6 +159,7 @@ export function EventSheet({ event, onClose, onEdit, onDeleted, canHide, onHidde
             at: t('event.at'),
           })}
         </DialogDescription>
+        {event.location?.trim() && <EventLocation location={event.location} />}
         {/*
           Descriptions arrive as HTML from Google ("<b>BOLD</b>" and the like),
           so they are rendered rather than printed as tags. The source is an

@@ -144,7 +144,11 @@
       "hiddenSeriesToast": "Alle „{title}“ ausgeblendet",
       "allDay": "ganztägig",
       "to": "bis",
-      "at": "in"
+      "at": "in",
+      "appleMaps": "Apple Karten",
+      "googleMaps": "Google Maps",
+      "changeMapsApp": "Karten-App wechseln",
+      "openLink": "Link öffnen"
     },
     "eventForm": {
       "titleNew": "Neuer Termin",
@@ -269,7 +273,11 @@
       "line": "{name}: {begin} bis {end}, Maximum {peak}",
       "marker": "Finsternis {peak}"
     },
-    "high": "bis {temp}"
+    "high": "bis {temp}",
+    "showHourly": "Stündliche Vorhersage anzeigen",
+    "hourlyTitle": "Nächste {count} Stunden",
+    "hourlyHint": "Temperatur und Niederschlagswahrscheinlichkeit",
+    "now": "Jetzt"
   },
   "nowNext": {
     "title": "Jetzt & Danach",

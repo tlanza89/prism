@@ -15,6 +15,7 @@ import type { CalendarEvent } from '@/types/calendar';
 import type { WidgetConfig } from '@/lib/hooks/useLayouts';
 import type { BirthdayLike, ChoreLike, TaskLike } from '@/lib/today/quietLines';
 import { formatTemp, type WeatherData } from '@/components/widgets/WeatherWidget';
+import { HourlyForecastTap } from '@/components/weather/HourlyForecastTap';
 import { ComingDays } from './ComingDays';
 import { QuietLines } from './QuietLines';
 import { TodayList } from './TodayList';
@@ -69,11 +70,15 @@ export function PhoneToday({ parts, events, weather, onOpenEvent, household }: {
           {isPartShown(parts, 'clock') ? formatDisplayTime(now, timeFormat, {}, displayTimezone) : null}
         </time>
         <span className="text-display text-right leading-none" style={{ fontFamily: 'var(--font-display)' }} data-phone-today-temp>
-          {isPartShown(parts, 'weather') && current && weather ? formatTemp(current.temperature, weather.units) : null}
+          {isPartShown(parts, 'weather') && current && weather ? (
+            <HourlyForecastTap weather={weather}>{formatTemp(current.temperature, weather.units)}</HourlyForecastTap>
+          ) : null}
         </span>
         <span className="text-body opacity-90" data-phone-today-date>{date}</span>
         <span className="text-body text-right opacity-90" data-phone-today-condition>
-          {isPartShown(parts, 'weather') && current ? current.description : null}
+          {isPartShown(parts, 'weather') && current && weather ? (
+            <HourlyForecastTap weather={weather}>{current.description}</HourlyForecastTap>
+          ) : null}
         </span>
       </header>
 

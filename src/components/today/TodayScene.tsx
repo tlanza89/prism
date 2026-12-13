@@ -23,6 +23,7 @@ import { shownWhenIdle } from '@/components/screensaver/calmMode';
 import { TODAY_TEXT_SIZES, type TodayTextSize } from './TodayPartsPanel';
 import type { WidgetConfig } from '@/lib/hooks/useLayouts';
 import type { CalendarEvent } from '@/types/calendar';
+import { HourlyForecastTap } from '@/components/weather/HourlyForecastTap';
 import { SunArc } from './SunArc';
 import { TodayList } from './TodayList';
 import { ComingDays } from './ComingDays';
@@ -189,16 +190,18 @@ export function TodayScene({
 
       {isPartShown(parts, 'weather') && current && weather && (
         <div data-today-corner="right" className={`absolute right-[3rem] top-[2.5rem] flex flex-col items-end text-right ${fadeUnless('weather')}`}>
-          <div
-            className="font-medium leading-none tabular-nums"
-            style={{ fontFamily: 'var(--font-display)', fontSize: 'max(var(--text-floor), min(4rem, 7vw))' }}
-            data-today-temp
-          >
-            {formatTemp(current.temperature, weather.units)}
-          </div>
-          <div className="text-body mt-1 first-letter:uppercase whitespace-nowrap" data-today-weather>
-            {weatherSentence(condition, high === undefined ? undefined : t('high', { temp: formatTemp(high, weather.units) }))}
-          </div>
+          <HourlyForecastTap weather={weather} className="flex flex-col items-end">
+            <div
+              className="font-medium leading-none tabular-nums"
+              style={{ fontFamily: 'var(--font-display)', fontSize: 'max(var(--text-floor), min(4rem, 7vw))' }}
+              data-today-temp
+            >
+              {formatTemp(current.temperature, weather.units)}
+            </div>
+            <div className="text-body mt-1 first-letter:uppercase whitespace-nowrap" data-today-weather>
+              {weatherSentence(condition, high === undefined ? undefined : t('high', { temp: formatTemp(high, weather.units) }))}
+            </div>
+          </HourlyForecastTap>
         </div>
       )}
 

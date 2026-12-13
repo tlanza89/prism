@@ -33,6 +33,7 @@ import { BusLiveMiniMap, LiveBusSummary } from '@/components/widgets/bus/BusLive
 import type { BusMapCamera, BusMapStyle } from '@/lib/map/busMapOptions';
 import { useTimeFormat } from '@/components/providers';
 import { eventStartDisplayDate, formatDisplayTime, isCalendarEventPast, toDisplayDate } from '@/lib/utils/timeFormat';
+import { HourlyForecastTap } from '@/components/weather/HourlyForecastTap';
 import { useLocalDateKey } from '@/lib/hooks/useLocalDateKey';
 
 type DashData = ReturnType<typeof useDashboardData>;
@@ -89,11 +90,13 @@ export function WeatherCard({ data }: { data: DashData['weather'] }) {
     <Cloud className={iconCls} />;
 
   return (
-    <div className="bg-card/85 backdrop-blur-xs rounded-xl border border-border p-3 flex items-center gap-3">
-      {icon}
-      <span className="text-2xl font-light tabular-nums">{Math.round(cur.temperature)}°{wd.units.temperature}</span>
-      <span className="text-sm text-muted-foreground capitalize">{cur.description}</span>
-    </div>
+    <HourlyForecastTap weather={wd}>
+      <div className="bg-card/85 backdrop-blur-xs rounded-xl border border-border p-3 flex items-center gap-3">
+        {icon}
+        <span className="text-2xl font-light tabular-nums">{Math.round(cur.temperature)}°{wd.units.temperature}</span>
+        <span className="text-sm text-muted-foreground capitalize">{cur.description}</span>
+      </div>
+    </HourlyForecastTap>
   );
 }
 

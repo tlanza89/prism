@@ -27,6 +27,7 @@
 
 import * as React from 'react';
 import * as SunCalc from 'suncalc';
+import { HourlyForecastTap } from '@/components/weather/HourlyForecastTap';
 import {
   Cloud,
   CloudRain,
@@ -438,17 +439,19 @@ export const WeatherWidget = React.memo(function WeatherWidget({
       <div className={cn('flex flex-col gap-3 h-full overflow-hidden', isVertical ? 'pb-2' : '', currentOnly && 'justify-center in-data-[align-y=top]:justify-start in-data-[align-y=bottom]:justify-end')}>
 
         {/* CURRENT CONDITIONS */}
-        <CurrentConditions
-          weather={weatherData.current}
-          location={weatherData.location}
-          units={units}
-          sunrise={weatherData.sunrise}
-          sunset={weatherData.sunset}
-          moonPhase={weatherData.moonPhase}
-          moonPhaseName={weatherData.moonPhaseName}
-          timezone={weatherData.timezone}
-          todayHigh={weatherData.forecast?.[0]?.high}
-        />
+        <HourlyForecastTap weather={weatherData}>
+          <CurrentConditions
+            weather={weatherData.current}
+            location={weatherData.location}
+            units={units}
+            sunrise={weatherData.sunrise}
+            sunset={weatherData.sunset}
+            moonPhase={weatherData.moonPhase}
+            moonPhaseName={weatherData.moonPhaseName}
+            timezone={weatherData.timezone}
+            todayHigh={weatherData.forecast?.[0]?.high}
+          />
+        </HourlyForecastTap>
 
         {/* HOURLY FORECAST */}
         {showHourly && weatherData.hourly && weatherData.hourly.length > 0 && (
