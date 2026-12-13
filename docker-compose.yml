@@ -33,7 +33,11 @@ services:
     volumes:
       - ./config:/app/config
       - ./uploads:/app/uploads
-      - ./backups:/app/backups
+      - type: bind
+        source: ${PRISM_BACKUP_DIR:-./backups}
+        target: /app/backups
+        bind:
+          create_host_path: true
       - photos-cache:/app/cache/photos
       # Mount the whole data dir so avatars and recipe-images persist too,
       # not just data/photos (otherwise they live only in the container layer
@@ -114,7 +118,11 @@ services:
       - RCLONE_RETENTION_DAYS=${RCLONE_RETENTION_DAYS:-30}
       - HC_URL=${HC_URL:-}
     volumes:
-      - ./backups:/backups
+      - type: bind
+        source: ${PRISM_BACKUP_DIR:-./backups}
+        target: /backups
+        bind:
+          create_host_path: true
       # Off-site sync of user assets (avatars, photos, recipe images) lives
       # under data/, not uploads/. Mounted read-only for the backup job.
       - ./data:/data:ro
