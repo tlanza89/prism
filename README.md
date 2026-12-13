@@ -132,6 +132,14 @@ Prism started as one family's wall display. It connects to the calendars and app
 
 Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to start. Ideas and questions go to [Discussions](https://github.com/sandydargoport/prism/discussions), and security problems are covered in [SECURITY.md](SECURITY.md).
 
+## Testing Changes
+
+After committing code changes, rebuild the app service with the code below then enter http://localhost:3000 in a browser:
+
+```bash
+docker compose up -d --build app
+```
+
 <sub>[![Test Install](https://github.com/sandydargoport/prism/actions/workflows/test-install.yml/badge.svg)](https://github.com/sandydargoport/prism/actions/workflows/test-install.yml)</sub>
 
 ## Acknowledgments
