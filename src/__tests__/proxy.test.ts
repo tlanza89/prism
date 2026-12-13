@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 import { proxy } from '../proxy';
 
 // ---------------------------------------------------------------------------
-// Helpers
+// Helpers section
 // ---------------------------------------------------------------------------
 
 function makeRequest(
