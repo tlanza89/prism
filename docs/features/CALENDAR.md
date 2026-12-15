@@ -105,6 +105,8 @@ Each calendar also has three display rules, which change how its events show in 
 - **Birthdays as name and age**: a birthday event reads as the name and the age turned, for example "Emma, 9". It works when the [birthday list](BIRTHDAYS.md) has that name with a birth year; otherwise the title shows as it is.
 - **Hide today's events after**: pick a time, and the calendar's events on today's date leave the screen after it, for example bin day after 11:00. They are back the next day. **Clear** removes the time.
 
+The **Prism-only calendars** section in Manage calendars lets you choose which built-in Family and personal calendars appear in the **Add Event** picker. These calendars do not sync with Google or Apple. Hiding one from the picker does not hide events already on it from the calendar views.
+
 ### Calendar Groups & Columns
 
 In Day and List views, events sit in columns, one per calendar group:

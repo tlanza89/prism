@@ -269,6 +269,33 @@ export function CalendarsSection({ onSynced }: { onSynced?: () => void } = {}) {
   // group-remap control that could break the 1:1 (e.g. point Alex's calendar at
   // Bella's group). Assignment is automatic and immutable; hide them entirely.
   const manageableCalendars = localCalendars.filter((c) => c.provider !== 'local');
+  const localCalendarsOnly = localCalendars.filter((c) => c.provider === 'local');
+
+  const updateLocalCalendarVisibility = async (calendarId: string, showInEventModal: boolean) => {
+    setUpdatingCalendar(calendarId);
+    try {
+      const response = await fetch(`/api/calendars/${calendarId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ showInEventModal }),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        toast({ title: data.error || 'Failed to update calendar visibility', variant: 'destructive' });
+        return;
+      }
+
+      setLocalCalendars((prev) =>
+        prev.map((calendar) => calendar.id === calendarId
+          ? { ...calendar, showInEventModal }
+          : calendar)
+      );
+    } catch {
+      toast({ title: 'Failed to update calendar visibility', variant: 'destructive' });
+    } finally {
+      setUpdatingCalendar(null);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -292,6 +319,39 @@ export function CalendarsSection({ onSynced }: { onSynced?: () => void } = {}) {
       <AddIcalSubscriptionCard onAdded={refreshCalendars} />
 
       <AdvancedCalendarSyncCard />
+
+      {localCalendarsOnly.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Prism-only calendars</CardTitle>
+            <CardDescription>
+              These calendars do not sync with Google or Apple. Choose which ones appear when adding an event.
+              Hiding one here does not hide its existing events from the calendar.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {localCalendarsOnly.map((calendar) => (
+              <div key={calendar.id} className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-medium truncate">{calendar.dashboardCalendarName}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {calendar.isFamily ? 'Shared family calendar' : 'Personal calendar'}
+                  </p>
+                </div>
+                <label className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs text-muted-foreground">Show in Add Event</span>
+                  <Switch
+                    checked={calendar.showInEventModal !== false}
+                    onCheckedChange={(checked) => updateLocalCalendarVisibility(calendar.id, checked)}
+                    disabled={updatingCalendar === calendar.id}
+                    aria-label={`Show ${calendar.dashboardCalendarName} in Add Event`}
+                  />
+                </label>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Connected Calendars */}
       <Card>

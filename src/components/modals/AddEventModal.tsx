@@ -181,9 +181,12 @@ export function AddEventModal({
   // Filter to calendars Prism can add events to, with showInEventModal enabled
   const writableCalendars = useMemo(() => {
     return calendars.filter(
-      (cal) => cal.enabled && canAddEventsTo(cal) && cal.showInEventModal !== false
+      (cal) =>
+        cal.enabled &&
+        canAddEventsTo(cal) &&
+        (cal.showInEventModal !== false || cal.id === event?.calendarSourceId)
     );
-  }, [calendars]);
+  }, [calendars, event?.calendarSourceId]);
 
   // Default target for a new event: the logged-in member's own calendar, so an
   // event they add is assigned to them without a manual pick. Fall back to the
