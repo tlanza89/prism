@@ -7,6 +7,7 @@ const STORAGE_KEY = 'prism-mobile-card-order';
 const DEFAULT_ORDER = [
   'weather',
   'garminSteps',
+  'clevelandSports',
   'calendar',
   'busTracking',
   'chores',

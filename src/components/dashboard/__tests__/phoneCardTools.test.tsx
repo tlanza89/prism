@@ -10,6 +10,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { PHONE_CARDS_EVENT, PHONE_REORDER_EVENT } from '@/lib/constants/dock';
+import { useFetch } from '@/lib/hooks/useFetch';
 
 jest.mock('next/dynamic', () => () => () => null);
 jest.mock('@/components/providers/AuthProvider', () => ({ useAuth: () => ({ requireAuth: async () => null }) }));
@@ -17,13 +18,7 @@ jest.mock('@/components/providers/TimeFormatProvider', () => ({
   useTimeFormat: () => ({ timeFormat: '24h', displayTimezone: 'UTC' }),
 }));
 jest.mock('@/lib/hooks/usePullToRefresh', () => ({ usePullToRefresh: () => ({ pullDistance: 0, refreshing: false }) }));
-jest.mock('@/lib/hooks/useFetch', () => ({
-  useFetch: () => ({
-    data: { connected: true, date: '2026-12-22', steps: 12345, goal: 10000 },
-    loading: false,
-    error: null,
-  }),
-}));
+jest.mock('@/lib/hooks/useFetch', () => ({ useFetch: jest.fn() }));
 jest.mock('@/lib/hooks/useBusTracking', () => ({ useBusTracking: () => ({ routes: [], allRoutes: [] }) }));
 jest.mock('@/lib/hooks/useBusLive', () => ({
   ...jest.requireActual('@/lib/hooks/useBusLive'),
@@ -31,15 +26,37 @@ jest.mock('@/lib/hooks/useBusLive', () => ({
 }));
 jest.mock('../useMobileCardOrder', () => ({
   ...jest.requireActual('../useMobileCardOrder'),
-  useMobileCardOrder: () => ({ order: ['birthdays', 'garminSteps'], setOrder: jest.fn() }),
+  useMobileCardOrder: () => ({ order: ['birthdays', 'garminSteps', 'clevelandSports'], setOrder: jest.fn() }),
 }));
 
 import { MobileDashboard } from '../MobileDashboard';
 
+const mockUseFetch = jest.mocked(useFetch);
+
 beforeAll(() => {
   global.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver;
 });
-beforeEach(() => { localStorage.clear(); });
+beforeEach(() => {
+  localStorage.clear();
+  mockUseFetch.mockImplementation((options) => ({
+    data: options.url === '/api/sports/cleveland'
+      ? {
+          teams: [{
+            id: 'browns',
+            name: 'Browns',
+            record: '8-6',
+            nextGame: null,
+            currentGame: null,
+            lastGame: null,
+          }],
+        }
+      : { connected: true, date: '2026-12-22', steps: 12345, goal: 10000 },
+    loading: false,
+    error: null,
+    refresh: jest.fn(),
+    setData: jest.fn(),
+  }));
+});
 
 const data = new Proxy({
   birthdays: {
@@ -58,10 +75,13 @@ describe('This phone on a dashboard of cards (#1354)', () => {
 
     expect(screen.getByRole('heading', { name: "Tony's Steps Today: 12,345" })).toBeTruthy();
     expect(screen.getByRole('progressbar', { name: 'Daily step goal progress' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Cleveland Sports' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Browns (8-6)' })).toBeTruthy();
 
     send(PHONE_CARDS_EVENT);
     const sheet = document.querySelector<HTMLElement>('[data-phone-cards]')!;
     expect(within(sheet).getByRole('button', { name: 'Garmin Steps' })).toBeTruthy();
+    expect(within(sheet).getByRole('button', { name: 'Cleveland Sports' })).toBeTruthy();
   });
 
   it('Cards opens a sheet; hiding a card shows at once, and Done only closes it', () => {

@@ -24,6 +24,7 @@ import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { BirthdaysWidget } from '@/components/widgets/BirthdaysWidget';
+import { ClevelandSportsWidget } from '@/components/widgets/ClevelandSportsWidget';
 import { GarminStepsWidget } from '@/components/widgets/GarminStepsWidget';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useConfirmDialog } from '@/lib/hooks/useConfirmDialog';
@@ -148,6 +149,7 @@ export const MobileDashboard = memo(function MobileDashboard({ data }: MobileDas
   const tileMap: Record<string, React.ReactNode> = useMemo(() => ({
     weather: <WeatherTile data={data.weather} />,
     garminSteps: <GarminStepsWidget className="h-full" />,
+    clevelandSports: <ClevelandSportsWidget className="h-full" compact />,
     clock: <ClockTile />,
     calendar: <CalendarTile data={data.calendar} />,
     chores: <ChoresTile data={data.chores} />,
@@ -166,6 +168,7 @@ export const MobileDashboard = memo(function MobileDashboard({ data }: MobileDas
   const cardMap: Record<string, React.ReactNode> = useMemo(() => ({
     weather: <WeatherCard data={data.weather} />,
     garminSteps: <GarminStepsWidget className="min-h-28" />,
+    clevelandSports: <ClevelandSportsWidget className="min-h-56" />,
     clock: <ClockCard />,
     calendar: <CalendarCard data={data.calendar} />,
     chores: <ChoresCard data={data.chores} />,
@@ -189,6 +192,7 @@ export const MobileDashboard = memo(function MobileDashboard({ data }: MobileDas
   const cardHasContent: Record<string, boolean> = useMemo(() => ({
     weather: !data.weather.loading && !!data.weather.data,
     garminSteps: true,
+    clevelandSports: true,
     clock: true,
     calendar: true,
     chores: true,

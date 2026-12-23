@@ -50,6 +50,12 @@ Read-only display of today's Garmin steps and progress toward a 10,000-step goal
 
 → Full docs: [Garmin steps](features/GARMIN.md)
 
+## Cleveland sports
+
+Shows each active Cleveland team's record, next game, and most recent result, hiding teams when their seasons are over.
+
+→ Full docs: [Cleveland sports](features/CLEVELAND_SPORTS.md)
+
 ## Messages
 
 A shared family message board on the dashboard. Like a kitchen-counter sticky-note system that everyone can see at a glance, without paper.
@@ -100,7 +106,7 @@ Voice API foundation (v1.8). Ask Alexa "what's on the family calendar today" or 
 
 ## Integrations
 
-Reads from / writes to: **Google Calendar**, **Apple iCloud (CalDAV + CardDAV)**, **Microsoft To Do**, **OneDrive**, **Gmail (bus emails)**, **Garmin Personal API** (read-only steps), **OpenWeatherMap** / **Open-Meteo**, **Paprika** recipes, **Kroger / Mariano's**, and **Home Assistant** (embed as a panel, REST sensors, or run Prism as an HA add-on).
+Reads from / writes to: **Google Calendar**, **Apple iCloud (CalDAV + CardDAV)**, **Microsoft To Do**, **OneDrive**, **Gmail (bus emails)**, **Garmin Personal API** (read-only steps), **ESPN public schedules** (Cleveland sports), **OpenWeatherMap** / **Open-Meteo**, **Paprika** recipes, **Kroger / Mariano's**, and **Home Assistant** (embed as a panel, REST sensors, or run Prism as an HA add-on).
 
 → Full docs: [Integrations index](features/KROGER.md)
 

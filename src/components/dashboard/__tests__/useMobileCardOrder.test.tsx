@@ -7,9 +7,10 @@ import { useMobileCardOrder } from '../useMobileCardOrder';
 describe('useMobileCardOrder', () => {
   beforeEach(() => localStorage.clear());
 
-  it('includes Garmin Steps in the default phone card order', () => {
+  it('includes Garmin Steps and Cleveland Sports in the default phone card order', () => {
     const { result } = renderHook(() => useMobileCardOrder());
 
     expect(result.current.order).toContain('garminSteps');
+    expect(result.current.order).toContain('clevelandSports');
   });
 });
