@@ -62,3 +62,6 @@ export type { BirthdaysWidgetProps } from './BirthdaysWidget';
 // Photos Widget
 export { PhotoWidget } from './PhotoWidget';
 export type { PhotoWidgetProps } from './PhotoWidget';
+
+// Garmin Steps Widget
+export { GarminStepsWidget } from './GarminStepsWidget';

@@ -34,6 +34,9 @@ export interface IntegrationStatus {
     connected: boolean;
     accountEmail: string | null;
   };
+  garmin: {
+    connected: boolean;
+  };
 }
 
 export interface UseIntegrationStatusResult {

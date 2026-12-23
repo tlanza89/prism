@@ -6,6 +6,7 @@ import { usePersistedState, isStringArray } from '@/lib/hooks/usePersistedState'
 const STORAGE_KEY = 'prism-mobile-card-order';
 const DEFAULT_ORDER = [
   'weather',
+  'garminSteps',
   'calendar',
   'busTracking',
   'chores',

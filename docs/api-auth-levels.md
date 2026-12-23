@@ -92,6 +92,9 @@ Documents the authentication requirement for each API route. There are three acc
 |---|---|---|
 | `/api/integrations/google` | Auth | Auth |
 | `/api/integrations/microsoft` | Auth | Auth |
+| `/api/garmin/steps` | Display | — |
+| `/api/integrations/garmin/connect` | — | Parent |
+| `/api/integrations/garmin/disconnect` | — | Parent |
 | `/api/settings` | Display | Parent |
 | `/api/settings/wifi` | Auth | Parent |
 | `/api/layouts` | Display | Auth |

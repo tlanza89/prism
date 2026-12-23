@@ -12,6 +12,7 @@ import type { MobileLayoutMode } from '@/lib/hooks/useMobileLayout';
 
 export const PHONE_CARDS: { id: string; label: string }[] = [
   { id: 'weather', label: 'Weather' },
+  { id: 'garminSteps', label: 'Garmin Steps' },
   { id: 'clock', label: 'Clock' },
   { id: 'calendar', label: 'Calendar' },
   { id: 'busTracking', label: 'Bus Tracker' },

@@ -44,6 +44,12 @@ Family photo display: OneDrive sync, manual upload, or both. Screensaver slidesh
 
 Current conditions + 7-day forecast + 24-hour hourly + precipitation chart + sun/moon altitudes (rise/set/phase). OpenWeatherMap or Open-Meteo backend (free APIs, no key required for Open-Meteo).
 
+## Garmin steps
+
+Read-only display of today's Garmin steps and progress toward a 10,000-step goal through Garmin's Personal API.
+
+→ Full docs: [Garmin steps](features/GARMIN.md)
+
 ## Messages
 
 A shared family message board on the dashboard. Like a kitchen-counter sticky-note system that everyone can see at a glance, without paper.
@@ -94,7 +100,7 @@ Voice API foundation (v1.8). Ask Alexa "what's on the family calendar today" or 
 
 ## Integrations
 
-Reads from / writes to: **Google Calendar**, **Apple iCloud (CalDAV + CardDAV)**, **Microsoft To Do**, **OneDrive**, **Gmail (bus emails)**, **OpenWeatherMap** / **Open-Meteo**, **Paprika** recipes, **Kroger / Mariano's**, and **Home Assistant** (embed as a panel, REST sensors, or run Prism as an HA add-on).
+Reads from / writes to: **Google Calendar**, **Apple iCloud (CalDAV + CardDAV)**, **Microsoft To Do**, **OneDrive**, **Gmail (bus emails)**, **Garmin Personal API** (read-only steps), **OpenWeatherMap** / **Open-Meteo**, **Paprika** recipes, **Kroger / Mariano's**, and **Home Assistant** (embed as a panel, REST sensors, or run Prism as an HA add-on).
 
 → Full docs: [Integrations index](features/KROGER.md)
 

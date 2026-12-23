@@ -16,6 +16,7 @@ const WishesWidget = lazy(() => import('./WishesWidget').then(m => ({ default: m
 const BusTrackingWidget = lazy(() => import('./BusTrackingWidget').then(m => ({ default: m.BusTrackingWidget })));
 const NowNextWidget = lazy(() => import('./NowNextWidget').then(m => ({ default: m.NowNextWidget })));
 const TravelWidget = lazy(() => import('./TravelWidget').then(m => ({ default: m.TravelWidget })));
+const GarminStepsWidget = lazy(() => import('./GarminStepsWidget').then(m => ({ default: m.GarminStepsWidget })));
 
 export interface WidgetProps {
   className?: string;
@@ -188,6 +189,15 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     minH: 8,
     defaultW: 12,
     defaultH: 12,
+  },
+  garminSteps: {
+    component: GarminStepsWidget,
+    label: 'Garmin Steps',
+    icon: 'Footprints',
+    minW: 12,
+    minH: 4,
+    defaultW: 20,
+    defaultH: 5,
   },
 };
 

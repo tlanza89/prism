@@ -8,7 +8,7 @@
  * the dock, and Done ends it.
  */
 import React from 'react';
-import { act, fireEvent, render, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { PHONE_CARDS_EVENT, PHONE_REORDER_EVENT } from '@/lib/constants/dock';
 
 jest.mock('next/dynamic', () => () => () => null);
@@ -17,6 +17,13 @@ jest.mock('@/components/providers/TimeFormatProvider', () => ({
   useTimeFormat: () => ({ timeFormat: '24h', displayTimezone: 'UTC' }),
 }));
 jest.mock('@/lib/hooks/usePullToRefresh', () => ({ usePullToRefresh: () => ({ pullDistance: 0, refreshing: false }) }));
+jest.mock('@/lib/hooks/useFetch', () => ({
+  useFetch: () => ({
+    data: { connected: true, date: '2026-12-22', steps: 12345, goal: 10000 },
+    loading: false,
+    error: null,
+  }),
+}));
 jest.mock('@/lib/hooks/useBusTracking', () => ({ useBusTracking: () => ({ routes: [], allRoutes: [] }) }));
 jest.mock('@/lib/hooks/useBusLive', () => ({
   ...jest.requireActual('@/lib/hooks/useBusLive'),
@@ -24,7 +31,7 @@ jest.mock('@/lib/hooks/useBusLive', () => ({
 }));
 jest.mock('../useMobileCardOrder', () => ({
   ...jest.requireActual('../useMobileCardOrder'),
-  useMobileCardOrder: () => ({ order: ['birthdays'], setOrder: jest.fn() }),
+  useMobileCardOrder: () => ({ order: ['birthdays', 'garminSteps'], setOrder: jest.fn() }),
 }));
 
 import { MobileDashboard } from '../MobileDashboard';
@@ -46,6 +53,17 @@ const send = (event: string) => act(() => { window.dispatchEvent(new CustomEvent
 const birthdaysCard = () => { const cards = document.querySelector<HTMLElement>('[data-mobile-cards]'); return cards && within(cards).queryByRole('button', { name: /Birthdays/, hidden: true }); };
 
 describe('This phone on a dashboard of cards (#1354)', () => {
+  it("shows Garmin Steps and includes it in this phone's card controls", () => {
+    render(<MobileDashboard data={data} />);
+
+    expect(screen.getByRole('heading', { name: "Tony's Steps Today: 12,345" })).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: 'Daily step goal progress' })).toBeTruthy();
+
+    send(PHONE_CARDS_EVENT);
+    const sheet = document.querySelector<HTMLElement>('[data-phone-cards]')!;
+    expect(within(sheet).getByRole('button', { name: 'Garmin Steps' })).toBeTruthy();
+  });
+
   it('Cards opens a sheet; hiding a card shows at once, and Done only closes it', () => {
     render(<MobileDashboard data={data} />);
     expect(document.querySelector('[data-phone-cards]')).toBeNull();

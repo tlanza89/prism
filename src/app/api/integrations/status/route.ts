@@ -75,6 +75,11 @@ export async function GET() {
       columns: { id: true, accountEmail: true },
     });
 
+    const garminCred = await db.query.apiCredentials.findFirst({
+      where: (c, { eq: eqFn }) => eqFn(c.service, 'garmin-personal'),
+      columns: { id: true },
+    });
+
     // Aggregate the connected account email(s) per provider. `accountEmail` is
     // the first one (the common single-account case); `accountEmails` carries
     // all distinct addresses so a split-account card can show the rest (#100).
@@ -113,6 +118,9 @@ export async function GET() {
       gmail: {
         connected: !!gmailCred,
         accountEmail: emails(gmailCred?.accountEmail ?? null),
+      },
+      garmin: {
+        connected: !!garminCred,
       },
     });
   } catch (error) {
